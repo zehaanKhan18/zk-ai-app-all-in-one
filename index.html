@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZK — AI Workspace</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- KaTeX CSS for LaTeX Math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Libraries: Three.js and KaTeX -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+</head>
+<body>
+
+  <!-- Top App Navigation Header -->
+  <header class="app-header">
+    <div class="brand-container">
+      <img src="logo.jpg" alt="ZK AI Logo" class="brand-logo">
+      <div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="brand-title">ZK — AI Workspace</span>
+          <span class="brand-badge">PRO v3.0</span>
+        </div>
+        <div style="font-size: 0.68rem; color: var(--text-dim);">One intelligent workspace for students, creators & builders</div>
+      </div>
+    </div>
+
+    <!-- Center Workspace Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('web')">
+        <i class="fa-solid fa-code"></i> Web & Games
+      </button>
+      <button class="tab-btn" onclick="switchTab('ppt')">
+        <i class="fa-solid fa-chart-pie"></i> PPT & 3D Math
+      </button>
+      <button class="tab-btn" onclick="switchTab('doc')">
+        <i class="fa-solid fa-file-lines"></i> Word & PDF
+      </button>
+      <button class="tab-btn" onclick="switchTab('api')">
+        <i class="fa-solid fa-network-wired"></i> API Architect
+      </button>
+    </nav>
+
+    <!-- Header Right Actions -->
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="openDeployModal()">
+        <i class="fa-solid fa-rocket"></i> Deploy App
+      </button>
+      <button class="btn" onclick="toggleAssistantDrawer()">
+        <i class="fa-solid fa-robot" style="color: var(--neon-cyan);"></i> ZK Assistant
+      </button>
+      <button class="btn btn-sm" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="btn btn-sm" onclick="openSettingsModal()" title="AI & API Key Settings">
+        <i class="fa-solid fa-key"></i> API Keys
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Welcome Banner -->
+  <div class="hero-banner">
+    <div class="hero-content">
+      <h1 class="hero-title">Build anything with ZK.</h1>
+      <p class="hero-subtitle">One intelligent workspace for students, creators and builders.</p>
+      
+      <div class="quick-cards-grid">
+        <button class="quick-card" onclick="triggerQuickAction('college')">
+          <i class="fa-solid fa-graduation-cap" style="color: #38bdf8;"></i>
+          <span>🌐 College Website</span>
+        </button>
+        <button class="quick-card" onclick="triggerQuickAction('presentation')">
+          <i class="fa-solid fa-chart-line" style="color: #c084fc;"></i>
+          <span>▤ AI Presentation</span>
+        </button>
+        <button class="quick-card" onclick="triggerQuickAction('neonracer')">
+          <i class="fa-solid fa-gamepad" style="color: #f472b6;"></i>
+          <span>◇ Neon Racer</span>
+        </button>
+        <button class="quick-card" onclick="triggerQuickAction('ewaste')">
+          <i class="fa-solid fa-recycle" style="color: #4ade80;"></i>
+          <span>📄 E-Waste Report</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workspace Main Viewport -->
+  <main class="workspace-container">
+
+    <!-- ========================================================
+         TAB 1: WEB, APP & GAME CREATOR + DEPLOYMENT SUITE
+         ======================================================== -->
+    <section id="pane-web" class="tab-pane active">
+      <div class="split-view">
+        
+        <!-- Left: Code Editor Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fa-solid fa-laptop-code" style="color: var(--neon-cyan);"></i>
+              Web & Game Code Studio
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <select id="preset-selector" onchange="loadWebPreset(this.value)">
+                <option value="college">🎓 College/University Website</option>
+                <option value="neonracer">◇ Neon Racer 2D Game</option>
+                <option value="saas">🚀 SaaS AI Landing Page</option>
+                <option value="3dcanvas">🔮 3D Particle Canvas</option>
+                <option value="portfolio">💼 Developer Portfolio</option>
+                <option value="calculator">🧮 Math Calculator App</option>
+              </select>
+              <button class="btn btn-sm btn-primary" onclick="runWebSandbox()">
+                <i class="fa-solid fa-play"></i> Run Code
+              </button>
+            </div>
+          </div>
+
+          <!-- Prompt Generator Input -->
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="web-ai-prompt" placeholder="Ask ZK AI to generate a website or game (e.g. 'Build a College Portal or Neon Racer Game')" style="flex: 1;">
+            <button class="btn btn-sm btn-primary" onclick="generateWebWithAI()">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Generate
+            </button>
+          </div>
+
+          <!-- Code Tabs -->
+          <div style="display: flex; gap: 6px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">
+            <button class="btn btn-sm active" id="tab-code-html" onclick="switchCodeTab('html')">HTML</button>
+            <button class="btn btn-sm" id="tab-code-css" onclick="switchCodeTab('css')">CSS</button>
+            <button class="btn btn-sm" id="tab-code-js" onclick="switchCodeTab('js')">JS</button>
+          </div>
+
+          <!-- Code Editor Textareas -->
+          <textarea id="code-html" class="code-editor" spellcheck="false" placeholder="HTML code here..."></textarea>
+          <textarea id="code-css" class="code-editor" spellcheck="false" style="display:none;" placeholder="CSS code here..."></textarea>
+          <textarea id="code-js" class="code-editor" spellcheck="false" style="display:none;" placeholder="JS code here..."></textarea>
+
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Real-time Live Sandbox Active</span>
+            <button class="btn btn-sm" onclick="downloadWebPackage()">
+              <i class="fa-solid fa-download"></i> Download HTML App
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Live Sandbox Preview Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fa-solid fa-display" style="color: var(--neon-purple);"></i>
+              Live Sandbox Preview
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn btn-sm" onclick="setFrameView('desktop')" title="Desktop View"><i class="fa-solid fa-desktop"></i></button>
+              <button class="btn btn-sm" onclick="setFrameView('mobile')" title="Mobile View"><i class="fa-solid fa-mobile-screen"></i></button>
+              <button class="btn btn-sm" onclick="openSandboxNewTab()" title="Open Fullscreen"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </div>
+          <iframe id="sandbox-frame" class="sandbox-iframe"></iframe>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         TAB 2: PPT & 3D MATH STUDIO
+         ======================================================== -->
+    <section id="pane-ppt" class="tab-pane">
+      <div class="presentation-grid">
+        
+        <!-- Left: Slide Thumbnails Panel -->
+        <div class="card" style="padding: 12px;">
+          <div class="card-header">
+            <div class="card-title" style="font-size: 0.9rem;">
+              <i class="fa-solid fa-layer-group" style="color: var(--neon-cyan);"></i> Slides
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="addBlankSlide()">
+              <i class="fa-solid fa-plus"></i> Add
+            </button>
+          </div>
+          <div id="slide-thumb-list" style="display: flex; flex-direction: column; gap: 10px; overflow-y: auto; flex: 1;">
+            <!-- Slide thumbs dynamically inserted -->
+          </div>
+          <button class="btn btn-sm btn-success" onclick="startFullscreenPresentation()">
+            <i class="fa-solid fa-play"></i> Present Deck
+          </button>
+        </div>
+
+        <!-- Middle: Main Slide Editor View -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fa-solid fa-sliders" style="color: var(--neon-purple);"></i> Slide Canvas Editor
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <select id="ppt-theme-select" onchange="updateSlideTheme(this.value)">
+                <option value="dark">Dark Neon Theme</option>
+                <option value="cyber">Cyberpunk High-Tech</option>
+                <option value="academic">Academic Blue</option>
+                <option value="clean">Minimal Light</option>
+              </select>
+              <button class="btn btn-sm" onclick="deleteCurrentSlide()"><i class="fa-solid fa-trash"></i> Delete</button>
+            </div>
+          </div>
+
+          <!-- Slide Prompt Generator Bar -->
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="ppt-ai-prompt" placeholder="Prompt AI: 'Generate 5-slide deck on Quantum Computing & 3D Calculus'" style="flex: 1;">
+            <button class="btn btn-sm btn-primary" onclick="generatePPTWithAI()">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> AI Build PPT
+            </button>
+          </div>
+
+          <!-- Slide Content Display -->
+          <div id="slide-viewer" class="slide-viewer">
+            <h2 id="slide-title-edit" contenteditable="true" class="slide-title-display" onblur="saveCurrentSlideData()">Slide Title Here</h2>
+            <div id="slide-body-edit" contenteditable="true" class="slide-content-display" onblur="saveCurrentSlideData()">
+              Add your presentation points or click 3D Math to embed interactive mathematical models directly into this slide!
+            </div>
+            <div id="slide-3d-embed-area" style="width: 100%; height: 180px; margin-top: 15px; display: none;"></div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span id="slide-counter-text" style="font-size: 0.8rem; color: var(--text-muted);">Slide 1 of 1</span>
+            <button class="btn btn-sm" onclick="exportPPTAsHTML()"><i class="fa-solid fa-download"></i> Export PPT Deck</button>
+          </div>
+        </div>
+
+        <!-- Right: 3D Math Studio & Solver -->
+        <div class="card" style="padding: 12px;">
+          <div class="card-header">
+            <div class="card-title" style="font-size: 0.9rem;">
+              <i class="fa-solid fa-cube" style="color: var(--neon-cyan);"></i> 3D Math Surface Visualizer
+            </div>
+          </div>
+
+          <!-- 3D Math Function Picker -->
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="font-size: 0.75rem; color: var(--text-muted);">Select 3D Mathematical Surface:</label>
+            <select id="math-3d-preset" onchange="render3DMathSurface(this.value)">
+              <option value="ripple">🌊 Wave Surface z = sin(√(x²+y²))</option>
+              <option value="saddle">📉 Saddle Surface z = x² - y²</option>
+              <option value="torus">🍩 3D Torus Geometry</option>
+              <option value="mobius">🌀 Mobius Strip</option>
+              <option value="vector">🌌 Spherical Vector Field</option>
+            </select>
+          </div>
+
+          <!-- Three.js Canvas Container -->
+          <div id="three-canvas-container"></div>
+
+          <button class="btn btn-sm btn-primary" onclick="embed3DMathInSlide()">
+            <i class="fa-solid fa-plus-circle"></i> Embed 3D Surface into Slide
+          </button>
+
+          <!-- Math Equation Step Solver with KaTeX -->
+          <div style="border-top: 1px solid var(--border-color); padding-top: 10px; margin-top: 5px;">
+            <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between;">
+              <span><i class="fa-solid fa-calculator" style="color: var(--neon-purple);"></i> Step-by-Step Math Solver</span>
+            </div>
+            <input type="text" id="math-problem-input" placeholder="e.g. solve d/dx (x^3 * sin(x)) or int x^2 dx" style="width: 100%; margin-bottom: 8px;">
+            <button class="btn btn-sm btn-primary" onclick="solveMathWithAI()" style="width: 100%;">
+              <i class="fa-solid fa-brain"></i> Solve & Explain
+            </button>
+
+            <!-- KaTeX Math Result Output -->
+            <div id="katex-output" style="background: #090d16; padding: 10px; border-radius: var(--radius-sm); margin-top: 8px; font-size: 0.85rem; min-height: 50px; overflow-x: auto;">
+              \text{KaTeX Math Engine Ready. Enter an equation above.}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         TAB 3: WORD & PDF STUDIO
+         ======================================================== -->
+    <section id="pane-doc" class="tab-pane">
+      <div class="split-view">
+        
+        <!-- Left: Word Document Editor -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fa-solid fa-file-word" style="color: #38bdf8;"></i> Word Document Studio
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-sm btn-primary" onclick="generateDocWithAI()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Write Doc
+              </button>
+              <button class="btn btn-sm" onclick="exportDocFile('doc')"><i class="fa-solid fa-file-word"></i> Save .DOC</button>
+            </div>
+          </div>
+
+          <!-- Formatting Toolbar -->
+          <div class="doc-toolbar">
+            <button class="btn btn-sm" onclick="execDocCmd('bold')" title="Bold"><i class="fa-solid fa-bold"></i></button>
+            <button class="btn btn-sm" onclick="execDocCmd('italic')" title="Italic"><i class="fa-solid fa-italic"></i></button>
+            <button class="btn btn-sm" onclick="execDocCmd('underline')" title="Underline"><i class="fa-solid fa-underline"></i></button>
+            <button class="btn btn-sm" onclick="execDocCmd('strikeThrough')" title="Strikethrough"><i class="fa-solid fa-strikethrough"></i></button>
+            <span style="border-right: 1px solid var(--border-color); margin: 0 4px;"></span>
+            <button class="btn btn-sm" onclick="execDocCmd('formatBlock', '<h1>')" title="Heading 1">H1</button>
+            <button class="btn btn-sm" onclick="execDocCmd('formatBlock', '<h2>')" title="Heading 2">H2</button>
+            <button class="btn btn-sm" onclick="execDocCmd('formatBlock', '<p>')" title="Paragraph">P</button>
+            <span style="border-right: 1px solid var(--border-color); margin: 0 4px;"></span>
+            <button class="btn btn-sm" onclick="execDocCmd('insertUnorderedList')" title="Bullet List"><i class="fa-solid fa-list-ul"></i></button>
+            <button class="btn btn-sm" onclick="execDocCmd('insertOrderedList')" title="Numbered List"><i class="fa-solid fa-list-ol"></i></button>
+            <button class="btn btn-sm" onclick="insertDocTable()" title="Insert Table"><i class="fa-solid fa-table"></i></button>
+            <input type="color" id="doc-color-picker" onchange="execDocCmd('foreColor', this.value)" style="width: 28px; height: 28px; padding: 0; cursor: pointer;" title="Text Color">
+          </div>
+
+          <!-- Rich Text Contenteditable Area -->
+          <div id="word-editor" class="editor-area" contenteditable="true">
+            <h1>📄 Comprehensive E-Waste Management Report</h1>
+            <p>Drafted by <strong>ZK — AI Workspace</strong>. A comprehensive report analyzing electronic waste recycling strategies, hazardous material reduction, and sustainable IT architecture.</p>
+            <h2>1. Executive Summary</h2>
+            <p>Rapid technological advancement increases global electronic waste. Sustainable recycling and circular economy models are imperative.</p>
+            <h2>2. Key Recycling Metrics</h2>
+            <ul>
+              <li><strong>E-Waste Volume:</strong> 50+ Million Metric Tons annually worldwide.</li>
+              <li><strong>Metal Recovery:</strong> Gold, Silver, Copper, and Rare Earth metals.</li>
+              <li><strong>Zero Waste Goal:</strong> Target 95% circular material reuse by 2030.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: PDF Multi-page Live View & Exporter -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fa-solid fa-file-pdf" style="color: #ef4444;"></i> PDF Designer & Preview
+            </div>
+            <button class="btn btn-sm btn-success" onclick="exportPDFPrint()">
+              <i class="fa-solid fa-print"></i> Generate & Save PDF
+            </button>
+          </div>
+
+          <!-- PDF Live Document Sheet View -->
+          <div style="flex: 1; overflow-y: auto; background: #334155; padding: 20px; border-radius: var(--radius-md); display: flex; justify-content: center;">
+            <div id="pdf-print-area" style="background: #fff; color: #1e293b; width: 100%; max-width: 595px; min-height: 700px; padding: 40px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); line-height: 1.6;">
+              <!-- Mirror of word editor content -->
+              <div id="pdf-mirrored-content"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         TAB 4: API ARCHITECT & TESTER + KEY MANAGER
+         ======================================================== -->
+    <section id="pane-api" class="tab-pane">
+      <div class="split-view">
+        
+        <!-- Left: Endpoint Creator & Tester -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fa-solid fa-plug" style="color: var(--neon-cyan);"></i> REST API Endpoint Tester
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn btn-sm btn-primary" onclick="generateAPIWithAI()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Build API
+              </button>
+              <button class="btn btn-sm btn-success" onclick="createCustomAPIKey()">
+                <i class="fa-solid fa-key"></i> Create API Key
+              </button>
+            </div>
+          </div>
+
+          <!-- Active API Key Banner -->
+          <div style="background: rgba(34,211,238,0.1); border: 1px solid var(--neon-cyan); border-radius: var(--radius-sm); padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.75rem; font-weight: 700; color: var(--neon-cyan);">Active ZK API Key:</span>
+            <code id="active-api-key-display" style="font-size: 0.75rem; color: #a7f3d0;">zk_live_sk_8f9a2b1c4e7d3a2b</code>
+            <button class="btn btn-sm" onclick="copyAPIKeyToClipboard()"><i class="fa-solid fa-copy"></i> Copy</button>
+          </div>
+
+          <!-- URL Bar -->
+          <div style="display: flex; gap: 8px; margin-top: 6px;">
+            <select id="api-method" style="font-weight: 700; width: 100px;">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+              <option value="DELETE">DELETE</option>
+            </select>
+            <input type="text" id="api-url" value="https://jsonplaceholder.typicode.com/posts/1" style="flex: 1;">
+            <button class="btn btn-primary" onclick="sendAPIRequest()">
+              <i class="fa-solid fa-paper-plane"></i> Send
+            </button>
+          </div>
+
+          <!-- Preset Endpoints -->
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Quick Mock Presets:</span>
+            <button class="btn btn-sm" onclick="loadAPIPreset('users')">Users API</button>
+            <button class="btn btn-sm" onclick="loadAPIPreset('products')">Products API</button>
+            <button class="btn btn-sm" onclick="loadAPIPreset('auth')">Auth Token API</button>
+          </div>
+
+          <!-- Headers & Body Tabs -->
+          <div style="display: flex; gap: 8px; margin-top: 6px;">
+            <button class="btn btn-sm active" id="tab-api-body" onclick="switchAPISubtab('body')">Request Body (JSON)</button>
+            <button class="btn btn-sm" id="tab-api-headers" onclick="switchAPISubtab('headers')">Headers</button>
+          </div>
+
+          <textarea id="api-body-input" class="code-editor" placeholder="Enter JSON payload here...">{
+  "title": "ZK AI Workspace Post",
+  "body": "Build anything with ZK. One intelligent workspace.",
+  "userId": 1
+}</textarea>
+          <textarea id="api-headers-input" class="code-editor" style="display:none;" placeholder="Enter Headers key: value...">{
+  "Content-Type": "application/json",
+  "Authorization": "Bearer zk_live_sk_8f9a2b1c4e7d3a2b"
+}</textarea>
+        </div>
+
+        <!-- Right: Response Inspector & Code Generator -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i class="fa-solid fa-code" style="color: var(--neon-purple);"></i> Response & Server Code Exporter
+            </div>
+            <div id="api-status-badge" style="font-size: 0.8rem; font-weight: 700; color: var(--neon-cyan);">Status: 200 OK (24ms)</div>
+          </div>
+
+          <!-- Code Export Language Picker -->
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Export Code:</span>
+            <button class="btn btn-sm active" id="btn-lang-express" onclick="switchAPILang('express')">Node (Express)</button>
+            <button class="btn btn-sm" id="btn-lang-fastapi" onclick="switchAPILang('fastapi')">Python (FastAPI)</button>
+            <button class="btn btn-sm" id="btn-lang-curl" onclick="switchAPILang('curl')">cURL</button>
+          </div>
+
+          <!-- Code Snippet Box -->
+          <textarea id="api-code-export" class="code-editor" readonly style="height: 140px; background: #050811; color: #a7f3d0;"></textarea>
+
+          <!-- Response JSON Viewer -->
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">JSON Response Output:</div>
+          <textarea id="api-response-output" class="code-editor" readonly style="flex: 1; background: #050811; color: #38bdf8;"></textarea>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ========================================================
+       FLOATING ZK AI ASSISTANT DRAWER
+       ======================================================== -->
+  <aside id="assistant-drawer" class="assistant-drawer">
+    <div style="padding: 14px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i class="fa-solid fa-robot" style="font-size: 1.2rem; color: var(--neon-cyan);"></i>
+        <div>
+          <div style="font-weight: 800; font-size: 0.95rem;">ZK AI Assistant</div>
+          <div style="font-size: 0.7rem; color: #10b981;">● Online & Context Aware</div>
+        </div>
+      </div>
+      <button class="btn btn-sm" onclick="toggleAssistantDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Suggested Quick Prompts -->
+    <div style="padding: 10px; display: flex; gap: 6px; flex-wrap: wrap; background: rgba(15, 23, 42, 0.5);">
+      <button class="btn btn-sm" onclick="sendQuickPrompt('Build a College Website in HTML/JS')">🌐 College Web</button>
+      <button class="btn btn-sm" onclick="sendQuickPrompt('Build Neon Racer 2D Game in HTML/JS')">◇ Neon Racer</button>
+      <button class="btn btn-sm" onclick="sendQuickPrompt('Generate a 5-slide AI presentation with 3D math surface')">▤ AI Presentation</button>
+      <button class="btn btn-sm" onclick="sendQuickPrompt('Draft an E-Waste Management Report in Word')">📄 E-Waste Report</button>
+    </div>
+
+    <!-- Chat Messages Scroll Box -->
+    <div id="chat-messages" class="chat-messages">
+      <div class="msg msg-assistant">
+        👋 Hi! I am <strong>ZK</strong>. Build anything with ZK — one intelligent workspace for students, creators, and builders.
+      </div>
+    </div>
+
+    <!-- Chat Input Form -->
+    <div style="padding: 12px; border-top: 1px solid var(--border-color); display: flex; gap: 8px;">
+      <input type="text" id="assistant-input" placeholder="Ask ZK AI..." style="flex: 1;" onkeypress="if(event.key==='Enter') sendAssistantMsg()">
+      <button class="btn btn-primary" onclick="sendAssistantMsg()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </aside>
+
+
+  <!-- ========================================================
+       MODAL 1: DEPLOYMENT HUB MODAL
+       ======================================================== -->
+  <div id="deploy-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+        <div style="font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-rocket" style="color: var(--neon-cyan);"></i> App Deployment Engine
+        </div>
+        <button class="btn btn-sm" onclick="closeDeployModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--text-muted);">
+        ZK AI generates production-ready deployment bundles and configuration scripts for seamless 1-click cloud deployment.
+      </p>
+
+      <!-- Deployment Platform Cards Grid -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="card" style="padding: 12px; border-color: var(--border-glow);">
+          <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 4px;"><i class="fa-solid fa-bolt" style="color: #38bdf8;"></i> Vercel Cloud</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Generates `vercel.json` & direct deploy CLI command.</div>
+          <button class="btn btn-sm btn-primary" onclick="generateDeployConfig('vercel')" style="margin-top: 8px;">Generate Vercel Package</button>
+        </div>
+
+        <div class="card" style="padding: 12px; border-color: var(--border-glow);">
+          <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 4px;"><i class="fa-solid fa-cloud" style="color: #22c3ee;"></i> Render / Netlify Host</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Generates Render `render.yaml` & `netlify.toml` headers.</div>
+          <button class="btn btn-sm btn-primary" onclick="generateDeployConfig('render')" style="margin-top: 8px;">Generate Render Config</button>
+        </div>
+
+        <div class="card" style="padding: 12px; border-color: var(--border-glow);">
+          <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 4px;"><i class="fa-brands fa-github"></i> GitHub Pages</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Generates GitHub Action workflow YAML for static hosting.</div>
+          <button class="btn btn-sm btn-primary" onclick="generateDeployConfig('github')" style="margin-top: 8px;">Generate GitHub Action</button>
+        </div>
+
+        <div class="card" style="padding: 12px; border-color: var(--border-glow);">
+          <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 4px;"><i class="fa-brands fa-docker" style="color: #60a5fa;"></i> Docker Container</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Generates Dockerfile & NGINX web server configuration.</div>
+          <button class="btn btn-sm btn-primary" onclick="generateDeployConfig('docker')" style="margin-top: 8px;">Generate Dockerfile</button>
+        </div>
+      </div>
+
+      <!-- Generated Config Code Viewer -->
+      <div style="font-size: 0.8rem; font-weight: 700;">Generated Deployment Output:</div>
+      <textarea id="deploy-config-output" class="code-editor" readonly style="height: 120px; background: #050811; color: #a7f3d0;" placeholder="Select a deployment provider above to generate code..."></textarea>
+
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.75rem; color: #10b981;">✓ Render & GitHub Live Deploy Ready</span>
+        <button class="btn btn-success" onclick="downloadFullAppBundle()"><i class="fa-solid fa-download"></i> Download Production Bundle</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       MODAL 2: SETTINGS & API KEY MANAGER MODAL
+       ======================================================== -->
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+        <div style="font-size: 1.1rem; font-weight: 800;"><i class="fa-solid fa-key"></i> ZK API Key Manager & Settings</div>
+        <button class="btn btn-sm" onclick="closeSettingsModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="background: var(--bg-input); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+          <div style="font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; color: var(--neon-cyan);">🔑 Create New ZK API Key:</div>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="new-key-name" placeholder="Key Label (e.g. My Production Key)" style="flex: 1;">
+            <button class="btn btn-primary" onclick="createCustomAPIKey()"><i class="fa-solid fa-plus"></i> Generate Key</button>
+          </div>
+        </div>
+
+        <label style="font-weight: 700; font-size: 0.85rem; margin-top: 6px;">OpenAI API Key (Optional):</label>
+        <input type="password" id="openai-key-input" placeholder="sk-proj-..." style="width: 100%;">
+        <span style="font-size: 0.75rem; color: var(--text-muted);">
+          Stored securely in your local browser `localStorage`. If left blank, ZK AI uses its built-in smart AI fallback engine.
+        </span>
+
+        <label style="font-weight: 700; font-size: 0.85rem; margin-top: 6px;">Select AI Model:</label>
+        <select id="ai-model-select">
+          <option value="gpt-4o">GPT-4o (High Speed & Precision)</option>
+          <option value="gpt-4-turbo">GPT-4 Turbo Studio</option>
+          <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+        </select>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px;">
+        <button class="btn" onclick="closeSettingsModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveSettings()">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Main Engine Script -->
+  <script src="app.js"></script>
+</body>
+</html>

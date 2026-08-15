@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: zk-ai-workspace
+    env: static
+    buildCommand: echo "Building ZK AI Workspace..."
+    staticPublishPath: .
